@@ -793,6 +793,28 @@ final class Admin {
 							</div>
 						</div>
 					</div>
+
+					<div class="sswp-card">
+						<h3 class="sswp-card-title"><?php esc_html_e( 'Autor y Soporte', 'socialstreamwp' ); ?></h3>
+						<div class="sswp-update-grid">
+							<div>
+								<span class="sswp-meta-label"><?php esc_html_e( 'Desarrollado por', 'socialstreamwp' ); ?></span>
+								<strong class="sswp-meta-value">Abel Daza</strong>
+							</div>
+							<div>
+								<span class="sswp-meta-label"><?php esc_html_e( 'WhatsApp de soporte', 'socialstreamwp' ); ?></span>
+								<a href="https://wa.me/51994447715" target="_blank" rel="noopener noreferrer" class="sswp-meta-value">
+									+51 994447715
+								</a>
+							</div>
+							<div>
+								<span class="sswp-meta-label"><?php esc_html_e( 'Repositorio oficial', 'socialstreamwp' ); ?></span>
+								<a href="https://github.com/AbelDM/SocialStreamWP" target="_blank" rel="noopener noreferrer" class="sswp-manifest-link">
+									github.com/AbelDM/SocialStreamWP
+								</a>
+							</div>
+						</div>
+					</div>
 				</section>
 
 				<div class="sswp-submit-bar">

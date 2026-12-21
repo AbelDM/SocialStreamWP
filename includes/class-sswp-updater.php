@@ -88,6 +88,9 @@ final class Updater {
 		add_filter( 'pre_set_site_transient_update_plugins', array( $this, 'filter_update_plugins' ) );
 		add_filter( 'upgrader_post_install', array( $this, 'after_install' ), 10, 3 );
 		add_action( 'upgrader_process_complete', array( $this, 'purge_cache_on_upgrade' ), 10, 2 );
+		add_filter( 'plugin_row_meta', array( $this, 'filter_plugin_row_meta' ), 10, 2 );
+		add_action( 'admin_post_sswp_force_update_check', array( $this, 'handle_force_update_check' ) );
+		add_action( 'admin_notices', array( $this, 'render_update_check_notice' ) );
 	}
 
 	/**
@@ -178,7 +181,7 @@ final class Updater {
 		$info->name          = isset( $remote->name ) ? sanitize_text_field( (string) $remote->name ) : 'SocialStreamWP';
 		$info->slug          = $this->plugin_slug;
 		$info->version       = sanitize_text_field( (string) $remote->version );
-		$info->author        = isset( $remote->author ) ? wp_kses_post( (string) $remote->author ) : 'Abel Daza (WhatsApp: +51 994447715)';
+		$info->author        = isset( $remote->author ) ? wp_kses_post( (string) $remote->author ) : 'Abel Daza';
 		$info->author_profile = isset( $remote->author_profile ) ? esc_url_raw( (string) $remote->author_profile ) : 'https://github.com/AbelDM';
 		$info->homepage      = isset( $remote->homepage ) ? esc_url_raw( (string) $remote->homepage ) : 'https://github.com/AbelDM/SocialStreamWP';
 		$info->requires      = isset( $remote->requires ) ? sanitize_text_field( (string) $remote->requires ) : SSWP_MIN_WP;
@@ -327,6 +330,120 @@ final class Updater {
 	}
 
 	/**
+	 * Añade el enlace "Buscar actualización" en la fila del plugin dentro de Plugins instalados.
+	 *
+	 * @param array<int|string, string> $links       Enlaces de metadatos existentes.
+	 * @param string                    $plugin_file Archivo basename del plugin actual en la tabla.
+	 * @return array<int|string, string>
+	 */
+	public function filter_plugin_row_meta( array $links, string $plugin_file ): array {
+		if ( $this->plugin_basename !== $plugin_file || ! current_user_can( 'update_plugins' ) ) {
+			return $links;
+		}
+
+		$check_url = wp_nonce_url(
+			admin_url( 'admin-post.php?action=sswp_force_update_check' ),
+			'sswp_force_update_check'
+		);
+
+		$links['sswp_check_update'] = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( $check_url ),
+			esc_html__( 'Buscar actualización', 'socialstreamwp' )
+		);
+
+		return $links;
+	}
+
+	/**
+	 * Procesa la acción "Buscar actualización" desde la lista de plugins de WordPress.
+	 *
+	 * @return void
+	 */
+	public function handle_force_update_check(): void {
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'No tienes permisos para buscar actualizaciones.', 'socialstreamwp' ), 403 );
+		}
+
+		check_admin_referer( 'sswp_force_update_check' );
+
+		$this->clear_cache();
+		$status = $this->get_update_status( true );
+
+		delete_site_transient( 'update_plugins' );
+		wp_update_plugins();
+
+		$result_state = 'uptodate';
+		if ( ! empty( $status['error'] ) ) {
+			$result_state = 'error';
+		} elseif ( ! empty( $status['update_available'] ) ) {
+			$result_state = 'available';
+		}
+
+		$redirect_url = add_query_arg(
+			array(
+				'sswp_update_check' => $result_state,
+				'sswp_remote_ver'   => ! empty( $status['remote_version'] ) ? (string) $status['remote_version'] : '',
+			),
+			admin_url( 'plugins.php' )
+		);
+
+		wp_safe_redirect( $redirect_url );
+		exit;
+	}
+
+	/**
+	 * Muestra un aviso claro en plugins.php tras ejecutar "Buscar actualización".
+	 *
+	 * @return void
+	 */
+	public function render_update_check_notice(): void {
+		global $pagenow;
+
+		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'update_plugins' ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Parámetro de estado de solo lectura tras redirección validada con nonce.
+		$state = isset( $_GET['sswp_update_check'] ) ? sanitize_key( wp_unslash( $_GET['sswp_update_check'] ) ) : '';
+		if ( '' === $state ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Parámetro de presentación sanitizado.
+		$remote_ver = isset( $_GET['sswp_remote_ver'] ) ? sanitize_text_field( wp_unslash( $_GET['sswp_remote_ver'] ) ) : '';
+
+		if ( 'available' === $state && '' !== $remote_ver ) {
+			printf(
+				'<div class="notice notice-info is-dismissible"><p><strong>SocialStreamWP:</strong> %s</p></div>',
+				esc_html(
+					sprintf(
+						/* translators: %s: Versión remota disponible */
+						__( '¡Nueva versión v%s disponible! Usa el enlace "Actualizar ahora" en la fila del plugin.', 'socialstreamwp' ),
+						$remote_ver
+					)
+				)
+			);
+		} elseif ( 'uptodate' === $state ) {
+			printf(
+				'<div class="notice notice-success is-dismissible"><p><strong>SocialStreamWP:</strong> %s</p></div>',
+				esc_html(
+					sprintf(
+						/* translators: %s: Versión actual */
+						__( 'Ya tienes la última versión instalada (v%s).', 'socialstreamwp' ),
+						$this->version
+					)
+				)
+			);
+		} elseif ( 'error' === $state ) {
+			printf(
+				'<div class="notice notice-error is-dismissible"><p><strong>SocialStreamWP:</strong> %s</p></div>',
+				esc_html__( 'No se pudo consultar el servidor de actualizaciones en GitHub. Inténtalo nuevamente en unos minutos.', 'socialstreamwp' )
+			);
+		}
+	}
+
+	/**
 	 * Devuelve el estado resumido del actualizador para mostrar en la pestaña "Actualizaciones y Shortcodes".
 	 *
 	 * @param bool $force_refresh Si es true, fuerza una consulta fresca a GitHub.
@@ -351,6 +468,10 @@ final class Updater {
 
 		$remote_version   = sanitize_text_field( (string) $remote->version );
 		$update_available = version_compare( $this->version, $remote_version, '<' );
+
+		if ( $force_refresh && $update_available ) {
+			delete_site_transient( 'update_plugins' );
+		}
 
 		return array(
 			'current_version'  => $this->version,

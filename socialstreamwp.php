@@ -3,10 +3,10 @@
  * Plugin Name:       SocialStreamWP
  * Plugin URI:        https://github.com/AbelDM/SocialStreamWP
  * Description:       Gestiona y muestra transmisiones en vivo de YouTube Live, Facebook Live y TikTok Live con detección automática vía YouTube Data API v3, barra flotante responsiva, cuenta regresiva y actualizaciones desde GitHub.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      8.2
- * Author:            Abel Daza (WhatsApp: +51 994447715)
+ * Author:            Abel Daza
  * Author URI:        https://github.com/AbelDM
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Constantes globales del plugin.
  */
-define( 'SSWP_VERSION', '1.0.0' );
+define( 'SSWP_VERSION', '1.0.1' );
 define( 'SSWP_MIN_PHP', '8.2' );
 define( 'SSWP_MIN_WP', '6.4' );
 define( 'SSWP_PLUGIN_FILE', __FILE__ );
