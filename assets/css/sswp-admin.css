@@ -1,0 +1,666 @@
+/**
+ * SocialStreamWP - Estilos modernos y responsivos del panel de administración.
+ * Mobile-First con soporte limpio para pantallas pequeñas, tablets y escritorio.
+ */
+
+:root {
+	--sswp-admin-bg: #f8fafc;
+	--sswp-admin-surface: #ffffff;
+	--sswp-admin-border: #e2e8f0;
+	--sswp-admin-text: #0f172a;
+	--sswp-admin-muted: #475569;
+	--sswp-admin-primary: #2563eb;
+	--sswp-admin-primary-hover: #1d4ed8;
+	--sswp-admin-danger: #ef4444;
+	--sswp-admin-success: #16a34a;
+	--sswp-admin-radius: 12px;
+	--sswp-admin-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.sswp-admin-wrap {
+	max-width: 1080px;
+	margin: 16px 12px 32px 0;
+	color: var(--sswp-admin-text);
+	box-sizing: border-box;
+}
+
+.sswp-admin-wrap *,
+.sswp-admin-wrap *::before,
+.sswp-admin-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* Cabecera */
+.sswp-admin-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	background: var(--sswp-admin-surface);
+	border: 1px solid var(--sswp-admin-border);
+	border-radius: var(--sswp-admin-radius);
+	padding: 18px 20px;
+	margin-bottom: 18px;
+	box-shadow: var(--sswp-admin-shadow);
+}
+
+.sswp-brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.sswp-brand-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #2563eb, #0f172a);
+	color: #ffffff;
+	font-size: 22px;
+	flex-shrink: 0;
+}
+
+.sswp-brand-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: clamp(1.15rem, 2.2vw, 1.45rem) !important;
+	font-weight: 700 !important;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.sswp-version-pill {
+	font-size: 0.72rem;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #eff6ff;
+	color: #1d4ed8;
+	border: 1px solid #bfdbfe;
+}
+
+.sswp-brand-subtitle {
+	margin: 4px 0 0;
+	color: var(--sswp-admin-muted);
+	font-size: 0.875rem;
+}
+
+.sswp-header-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 0.8rem;
+	letter-spacing: 0.04em;
+	background: #f1f5f9;
+	color: #475569;
+	border: 1px solid #cbd5e1;
+}
+
+.sswp-header-status.is-live {
+	background: #fef2f2;
+	color: #b91c1c;
+	border-color: #fecaca;
+}
+
+.sswp-status-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #94a3b8;
+}
+
+.sswp-header-status.is-live .sswp-status-dot {
+	background: var(--sswp-admin-danger);
+	box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+	animation: sswpAdminPulse 1.6s infinite;
+}
+
+@keyframes sswpAdminPulse {
+	0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+	70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Pestañas con scroll horizontal suave en móviles */
+.sswp-tabs-nav {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	padding-bottom: 4px;
+	margin-bottom: 18px;
+}
+
+.sswp-tab-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+	flex-shrink: 0;
+	padding: 11px 16px;
+	min-height: 44px;
+	border-radius: 10px;
+	border: 1px solid var(--sswp-admin-border);
+	background: var(--sswp-admin-surface);
+	color: var(--sswp-admin-muted);
+	font-weight: 600;
+	font-size: 0.9rem;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sswp-tab-btn:hover {
+	color: var(--sswp-admin-text);
+	border-color: #cbd5e1;
+}
+
+.sswp-tab-btn.is-active {
+	background: var(--sswp-admin-primary);
+	border-color: var(--sswp-admin-primary);
+	color: #ffffff;
+}
+
+.sswp-tab-btn .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+/* Tarjetas */
+.sswp-card {
+	background: var(--sswp-admin-surface);
+	border: 1px solid var(--sswp-admin-border);
+	border-radius: var(--sswp-admin-radius);
+	padding: 20px;
+	margin-bottom: 18px;
+	box-shadow: var(--sswp-admin-shadow);
+}
+
+.sswp-card-title {
+	margin: 0 0 14px;
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--sswp-admin-text);
+}
+
+.sswp-card-desc {
+	margin: -6px 0 16px;
+	color: var(--sswp-admin-muted);
+	font-size: 0.9rem;
+}
+
+/* Tarjeta Hero Toggle On/Off */
+.sswp-live-hero-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+	border-left: 4px solid var(--sswp-admin-primary);
+}
+
+.sswp-live-hero-info h2 {
+	margin: 0 0 6px;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.sswp-live-hero-info p {
+	margin: 0;
+	color: var(--sswp-admin-muted);
+}
+
+/* Interruptor Switch moderno */
+.sswp-switch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: 54px;
+	height: 30px;
+	flex-shrink: 0;
+	cursor: pointer;
+}
+
+.sswp-switch-lg {
+	width: 68px;
+	height: 38px;
+}
+
+.sswp-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.sswp-switch-slider {
+	position: absolute;
+	inset: 0;
+	background: #cbd5e1;
+	border-radius: 999px;
+	transition: background-color 0.22s ease;
+}
+
+.sswp-switch-slider::before {
+	content: "";
+	position: absolute;
+	height: 22px;
+	width: 22px;
+	left: 4px;
+	bottom: 4px;
+	background: #ffffff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	transition: transform 0.22s ease;
+}
+
+.sswp-switch-lg .sswp-switch-slider::before {
+	height: 30px;
+	width: 30px;
+}
+
+.sswp-switch input:checked + .sswp-switch-slider {
+	background: var(--sswp-admin-primary);
+}
+
+.sswp-switch-lg input:checked + .sswp-switch-slider {
+	background: var(--sswp-admin-danger);
+}
+
+.sswp-switch input:checked + .sswp-switch-slider::before {
+	transform: translateX(24px);
+}
+
+.sswp-switch-lg input:checked + .sswp-switch-slider::before {
+	transform: translateX(30px);
+}
+
+.sswp-switch input:focus-visible + .sswp-switch-slider {
+	outline: 2px solid var(--sswp-admin-primary);
+	outline-offset: 2px;
+}
+
+/* Grid de formularios (1 columna en móvil por defecto) */
+.sswp-form-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+}
+
+.sswp-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.sswp-field > label {
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--sswp-admin-text);
+}
+
+.sswp-field input[type="text"],
+.sswp-field input[type="url"],
+.sswp-field input[type="password"],
+.sswp-field input[type="datetime-local"],
+.sswp-field select,
+.sswp-field textarea {
+	width: 100%;
+	max-width: 100%;
+	min-height: 42px;
+	padding: 8px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background: #ffffff;
+	color: var(--sswp-admin-text);
+	font-size: 0.92rem;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sswp-field textarea {
+	min-height: 84px;
+	resize: vertical;
+}
+
+.sswp-field input:focus,
+.sswp-field select:focus,
+.sswp-field textarea:focus {
+	border-color: var(--sswp-admin-primary);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+	outline: none;
+}
+
+.sswp-field-help {
+	margin: 0;
+	font-size: 0.82rem;
+	color: var(--sswp-admin-muted);
+	line-height: 1.45;
+}
+
+.sswp-field-help.is-valid {
+	color: var(--sswp-admin-success);
+	font-weight: 600;
+}
+
+.sswp-field-help.is-warning {
+	color: #b45309;
+	font-weight: 600;
+}
+
+.sswp-checkbox-group {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.sswp-checkbox-label {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-weight: 500 !important;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+.sswp-checkbox-label input[type="checkbox"] {
+	margin-top: 2px;
+	flex-shrink: 0;
+}
+
+.sswp-toggle-row {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.sswp-mt-8 {
+	margin-top: 8px;
+}
+
+.sswp-mt-16 {
+	margin-top: 16px;
+}
+
+/* Info boxes y resultados AJAX */
+.sswp-info-box {
+	background: var(--sswp-admin-bg);
+	border: 1px solid var(--sswp-admin-border);
+	border-radius: 8px;
+	padding: 12px 14px;
+	font-size: 0.86rem;
+}
+
+.sswp-info-box p {
+	margin: 0 0 6px;
+}
+
+.sswp-info-box p:last-child {
+	margin-bottom: 0;
+}
+
+.sswp-inline-feedback {
+	margin-top: 8px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	min-height: 20px;
+}
+
+.sswp-inline-feedback.is-success {
+	color: var(--sswp-admin-success);
+}
+
+.sswp-inline-feedback.is-error {
+	color: var(--sswp-admin-danger);
+}
+
+.sswp-ajax-result {
+	margin-top: 12px;
+	padding: 12px 14px;
+	border-radius: 8px;
+	font-size: 0.9rem;
+	border: 1px solid var(--sswp-admin-border);
+	background: var(--sswp-admin-bg);
+}
+
+.sswp-ajax-result.is-success {
+	background: #f0fdf4;
+	border-color: #bbf7d0;
+	color: #166534;
+}
+
+.sswp-ajax-result.is-error {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #991b1b;
+}
+
+/* Selectores de color y vista previa */
+.sswp-live-bar-preview-wrap {
+	margin-bottom: 20px;
+}
+
+.sswp-preview-label {
+	display: block;
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--sswp-admin-muted);
+	margin-bottom: 8px;
+}
+
+.sswp-bar-preview {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 12px 16px;
+	border-radius: 10px;
+	background: var(--sswp-bg, #0f172a);
+	color: var(--sswp-text, #f8fafc);
+}
+
+.sswp-bar-preview-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--sswp-badge, #ef4444);
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.sswp-bar-preview-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #ffffff;
+}
+
+.sswp-bar-preview-title {
+	font-weight: 600;
+	font-size: 0.92rem;
+}
+
+.sswp-bar-preview-btn {
+	padding: 6px 14px;
+	border-radius: 8px;
+	background: var(--sswp-btn, #2563eb);
+	color: #ffffff;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.sswp-color-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 14px;
+}
+
+.sswp-color-control {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.sswp-color-picker {
+	width: 44px;
+	height: 42px;
+	padding: 2px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background: #ffffff;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.sswp-hex-input {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	text-transform: uppercase;
+}
+
+/* Shortcodes y Actualizaciones */
+.sswp-shortcode-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.sswp-shortcode-item {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--sswp-admin-border);
+	border-radius: 10px;
+	background: var(--sswp-admin-bg);
+}
+
+.sswp-shortcode-code {
+	display: inline-block;
+	padding: 5px 10px;
+	border-radius: 6px;
+	background: #0f172a;
+	color: #f8fafc;
+	font-size: 0.9rem;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.sswp-shortcode-meta p {
+	margin: 0;
+	font-size: 0.86rem;
+	color: var(--sswp-admin-muted);
+}
+
+.sswp-update-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+.sswp-meta-label {
+	display: block;
+	font-size: 0.78rem;
+	color: var(--sswp-admin-muted);
+	margin-bottom: 4px;
+}
+
+.sswp-meta-value {
+	font-size: 1rem;
+	color: var(--sswp-admin-text);
+}
+
+.sswp-manifest-link {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.84rem;
+	word-break: break-all;
+}
+
+/* Botones */
+.sswp-btn-action,
+.sswp-copy-btn,
+.sswp-btn-save {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 44px !important;
+	padding: 0 18px !important;
+	border-radius: 8px !important;
+	font-weight: 600 !important;
+	width: 100%;
+}
+
+.sswp-submit-bar {
+	position: sticky;
+	bottom: 0;
+	background: rgba(248, 250, 252, 0.92);
+	backdrop-filter: blur(6px);
+	padding: 14px 0;
+	border-top: 1px solid var(--sswp-admin-border);
+	z-index: 10;
+}
+
+/* Tablets y escritorio (>= 768px) */
+@media (min-width: 768px) {
+	.sswp-admin-wrap {
+		margin: 20px 20px 36px 0;
+	}
+
+	.sswp-live-hero-card {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.sswp-form-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sswp-field-full {
+		grid-column: 1 / -1;
+	}
+
+	.sswp-color-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sswp-shortcode-item {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.sswp-update-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.sswp-btn-action,
+	.sswp-copy-btn,
+	.sswp-btn-save {
+		width: auto;
+	}
+}
+
+@media (min-width: 1025px) {
+	.sswp-color-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}

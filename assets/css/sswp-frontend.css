@@ -1,0 +1,602 @@
+/**
+ * SocialStreamWP - Estilos Frontend Mobile-First.
+ * Cero desbordamiento horizontal, soporte admin-bar móvil/escritorio,
+ * safe-area-inset-bottom, tema oscuro/claro y breakpoints 767px / 768-1024px / >=1025px.
+ */
+
+:root {
+	--sswp-bar-bg: #0f172a;
+	--sswp-bar-text: #f8fafc;
+	--sswp-badge-color: #ef4444;
+	--sswp-btn-color: #2563eb;
+	--sswp-radius: 16px;
+}
+
+/* Prevención de desbordamiento en contenedores del plugin */
+.sswp-container,
+.sswp-floating-bar {
+	box-sizing: border-box;
+	max-width: 100%;
+	overflow-x: hidden;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.sswp-container *,
+.sswp-container *::before,
+.sswp-container *::after,
+.sswp-floating-bar *,
+.sswp-floating-bar *::before,
+.sswp-floating-bar *::after {
+	box-sizing: border-box;
+}
+
+/* Contenedor principal fluido */
+.sswp-container {
+	width: 100%;
+	margin: 20px auto;
+	padding: 0;
+}
+
+/* Variables de tema Oscuro / Claro */
+.sswp-theme-dark {
+	--sswp-card-bg: #0f172a;
+	--sswp-card-surface: #1e293b;
+	--sswp-card-border: rgba(148, 163, 184, 0.2);
+	--sswp-card-text: #f8fafc;
+	--sswp-card-muted: #cbd5e1;
+}
+
+.sswp-theme-light {
+	--sswp-card-bg: #ffffff;
+	--sswp-card-surface: #f1f5f9;
+	--sswp-card-border: #e2e8f0;
+	--sswp-card-text: #0f172a;
+	--sswp-card-muted: #475569;
+}
+
+/* Animación de punto pulsante */
+.sswp-pulse-dot {
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: currentColor;
+	flex-shrink: 0;
+	box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75);
+	animation: sswpPulse 1.6s infinite;
+}
+
+@keyframes sswpPulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75);
+		opacity: 1;
+	}
+	70% {
+		box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+		opacity: 0.9;
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sswp-pulse-dot {
+		animation: none;
+	}
+}
+
+/* Badges y Pills */
+.sswp-live-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--sswp-badge-color);
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.sswp-live-pill-sm {
+	padding: 4px 10px;
+	font-size: 0.7rem;
+}
+
+.sswp-offline-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--sswp-card-surface);
+	color: var(--sswp-card-muted);
+	border: 1px solid var(--sswp-card-border);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Shortcode [socialstreamwp_status] */
+.sswp-status-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	line-height: 1.2;
+	vertical-align: middle;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sswp-status-badge.is-live {
+	background: var(--sswp-badge-color);
+	color: #ffffff;
+}
+
+.sswp-status-badge.is-offline {
+	background: #e2e8f0;
+	color: #475569;
+}
+
+.sswp-status-badge.is-offline .sswp-pulse-dot {
+	animation: none;
+	background: #94a3b8;
+	box-shadow: none;
+}
+
+/* Tarjeta base (Player, TikTok, Offline, Countdown) */
+.sswp-player-card,
+.sswp-card {
+	background: var(--sswp-card-bg);
+	color: var(--sswp-card-text);
+	border: 1px solid var(--sswp-card-border);
+	border-radius: var(--sswp-radius);
+	overflow: hidden;
+	box-shadow: 0 12px 30px rgba(2, 6, 23, 0.16);
+}
+
+.sswp-player-card {
+	padding: 16px;
+}
+
+.sswp-card {
+	padding: 24px 16px;
+	text-align: center;
+}
+
+/* Cabecera del reproductor */
+.sswp-player-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+	margin-bottom: 14px;
+}
+
+.sswp-player-title {
+	margin: 0;
+	font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--sswp-card-text);
+}
+
+.sswp-player-desc {
+	margin: 14px 0 0;
+	color: var(--sswp-card-muted);
+	font-size: clamp(0.9rem, 1.8vw, 1rem);
+	line-height: 1.55;
+}
+
+.sswp-player-footer {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+/* Layout de video + chat opcional */
+.sswp-media-layout {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 14px;
+}
+
+/* Contenedor 16:9 con fallback padding-bottom: 56.25% */
+.sswp-video-wrapper {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	background: #000000;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+@supports not (aspect-ratio: 16 / 9) {
+	.sswp-video-wrapper {
+		height: 0;
+		padding-bottom: 56.25%;
+	}
+}
+
+.sswp-video-wrapper iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+/* Chat de YouTube (apilado debajo en móvil/tablet) */
+.sswp-chat-wrapper {
+	display: flex;
+	flex-direction: column;
+	background: var(--sswp-card-surface);
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid var(--sswp-card-border);
+	min-height: 360px;
+}
+
+.sswp-chat-wrapper iframe {
+	width: 100%;
+	flex: 1 1 auto;
+	min-height: 320px;
+	border: 0;
+	display: block;
+}
+
+.sswp-chat-fallback-link {
+	display: block;
+	text-align: center;
+	padding: 10px 12px;
+	font-size: 0.84rem;
+	font-weight: 600;
+	color: var(--sswp-card-text);
+	text-decoration: none;
+	border-top: 1px solid var(--sswp-card-border);
+}
+
+.sswp-chat-fallback-link:hover {
+	text-decoration: underline;
+}
+
+/* Tarjeta TikTok Premium */
+.sswp-tiktok-card {
+	position: relative;
+	background: linear-gradient(145deg, #09090b 0%, #18181b 55%, #111827 100%);
+	color: #f8fafc;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sswp-tiktok-glow {
+	position: absolute;
+	inset: -40% -20% auto -20%;
+	height: 220px;
+	background: radial-gradient(circle at 30% 50%, rgba(37, 244, 238, 0.22), transparent 55%),
+		radial-gradient(circle at 70% 50%, rgba(254, 44, 85, 0.25), transparent 55%);
+	pointer-events: none;
+}
+
+.sswp-tiktok-content {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.sswp-card-heading {
+	margin: 4px 0 0;
+	font-size: clamp(1.2rem, 3vw, 1.75rem);
+	font-weight: 800;
+	line-height: 1.25;
+	color: inherit;
+}
+
+.sswp-card-subtext,
+.sswp-offline-text {
+	margin: 0;
+	max-width: 60ch;
+	font-size: clamp(0.92rem, 2vw, 1.02rem);
+	line-height: 1.55;
+	color: var(--sswp-card-muted);
+}
+
+.sswp-tiktok-card .sswp-card-subtext {
+	color: #d4d4d8;
+}
+
+/* Botones CTA (100% ancho en móvil para toque con pulgar) */
+.sswp-cta-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 46px;
+	padding: 12px 22px;
+	border-radius: 10px;
+	background: var(--sswp-btn-color);
+	color: #ffffff !important;
+	font-weight: 700;
+	font-size: 0.96rem;
+	text-decoration: none !important;
+	transition: transform 0.18s ease, filter 0.18s ease;
+	margin-top: 6px;
+}
+
+.sswp-cta-btn:hover {
+	filter: brightness(1.08);
+	transform: translateY(-1px);
+}
+
+.sswp-tiktok-btn {
+	background: linear-gradient(90deg, #fe2c55 0%, #e11d48 100%);
+	box-shadow: 0 8px 20px rgba(254, 44, 85, 0.35);
+}
+
+/* Tarjeta Offline y Cuenta Regresiva */
+.sswp-offline-card,
+.sswp-countdown-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.sswp-countdown-date {
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--sswp-card-muted);
+	font-weight: 500;
+}
+
+.sswp-countdown-tz {
+	opacity: 0.8;
+	font-size: 0.82rem;
+}
+
+/* Grid 2x2 en móviles pequeños para dígitos legibles sin desbordamiento */
+.sswp-countdown-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	width: 100%;
+	max-width: 520px;
+	margin-top: 6px;
+}
+
+.sswp-cd-unit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 14px 8px;
+	border-radius: 12px;
+	background: var(--sswp-card-surface);
+	border: 1px solid var(--sswp-card-border);
+	min-width: 0;
+}
+
+.sswp-cd-value {
+	font-size: clamp(1.5rem, 6vw, 2.35rem);
+	font-weight: 800;
+	line-height: 1.05;
+	font-variant-numeric: tabular-nums;
+	color: var(--sswp-card-text);
+}
+
+.sswp-cd-label {
+	margin-top: 5px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--sswp-card-muted);
+}
+
+.sswp-countdown-finished-msg {
+	margin: 4px 0 0;
+	font-weight: 700;
+	color: var(--sswp-badge-color);
+}
+
+.sswp-countdown-note {
+	font-size: 0.88rem;
+	opacity: 0.9;
+}
+
+/* =========================================================
+ * Barra Flotante Fija (Mobile-First + admin-bar + safe-area)
+ * ========================================================= */
+.sswp-floating-bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	width: 100%;
+	z-index: 99990;
+	background: var(--sswp-bar-bg);
+	color: var(--sswp-bar-text);
+	box-shadow: 0 6px 24px rgba(2, 6, 23, 0.3);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sswp-floating-bar.is-dismissed {
+	display: none !important;
+}
+
+.sswp-floating-bar.sswp-bar-top {
+	top: 0;
+}
+
+.sswp-floating-bar.sswp-bar-bottom {
+	bottom: 0;
+	border-bottom: 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Soporte WordPress Admin Bar: móvil <= 782px (46px) y escritorio >= 783px (32px) */
+body.admin-bar .sswp-floating-bar.sswp-bar-top {
+	top: 46px;
+}
+
+@media (min-width: 783px) {
+	body.admin-bar .sswp-floating-bar.sswp-bar-top {
+		top: 32px;
+	}
+}
+
+.sswp-floating-bar-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 10px 12px;
+}
+
+.sswp-floating-bar-main {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	flex: 1 1 180px;
+}
+
+.sswp-floating-bar-title {
+	font-size: clamp(0.84rem, 2.2vw, 0.96rem);
+	font-weight: 600;
+	color: var(--sswp-bar-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-width: 0;
+}
+
+.sswp-floating-bar-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.sswp-floating-bar-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 14px;
+	border-radius: 8px;
+	background: var(--sswp-btn-color);
+	color: #ffffff !important;
+	font-size: 0.84rem;
+	font-weight: 700;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: filter 0.18s ease;
+}
+
+.sswp-floating-bar-cta:hover {
+	filter: brightness(1.1);
+}
+
+.sswp-floating-bar-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	min-width: 36px;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--sswp-bar-text);
+	font-size: 1.25rem;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0;
+	transition: background-color 0.18s ease;
+}
+
+.sswp-floating-bar-close:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================
+ * Breakpoints responsivos
+ * ========================================================= */
+
+/* Móviles anchos (>= 480px): 4 columnas en la cuenta regresiva */
+@media (min-width: 480px) {
+	.sswp-countdown-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* Tablets (768px - 1024px) */
+@media (min-width: 768px) {
+	.sswp-container {
+		max-width: 960px;
+		padding: 0 16px;
+	}
+
+	.sswp-player-card {
+		padding: 20px;
+	}
+
+	.sswp-card {
+		padding: 36px 28px;
+	}
+
+	.sswp-cta-btn {
+		width: auto;
+		min-width: 220px;
+	}
+
+	.sswp-floating-bar-inner {
+		flex-wrap: nowrap;
+		padding: 10px 20px;
+	}
+}
+
+/* Escritorio (>= 1025px) */
+@media (min-width: 1025px) {
+	.sswp-container {
+		max-width: 1080px;
+	}
+
+	.sswp-media-layout.has-chat {
+		grid-template-columns: minmax(0, 1fr) 340px;
+		align-items: stretch;
+	}
+
+	.sswp-chat-wrapper {
+		min-height: 100%;
+	}
+
+	.sswp-floating-bar-inner {
+		justify-content: center;
+		gap: 18px;
+	}
+
+	.sswp-floating-bar-main {
+		flex: 0 1 auto;
+	}
+}
